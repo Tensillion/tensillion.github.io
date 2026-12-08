@@ -5,6 +5,8 @@
     --main: #6A0DAD;
     --black: #111;
     --white: #FFFFFF;
+    --gray: #7b7b7b;
+    --dark-gray: #595959;
 
     background-color: var(--black);
     color: var(--white);

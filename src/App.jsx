@@ -1,28 +1,26 @@
-import './styles/App.css'
-import BlurText from './components/blurtext.jsx';
+import { useState, useCallback } from "react";
+import LoadingScreen from "./components/LoadingScreen/LoadingScreen";
 
-function App()
-{
-  return (
-		<div>
-			<BlurText
-				text="Hello, this website is still a work in progress."
-				effect="blur"
-				animateBy="words"
-				direction="top"
-				staggerFrom="start"
-				trigger="view"
-				delay={100}
-				stepDuration={0.35}
-				blur={10}
-				distance={10}
-				className="text-2xl mb-8"
-				loop={false}
-				loopDelay={2}
-				focusOnHover={false}
-			/>
-		</div>
+export default function App() {
+	const [loading, setLoading] = useState(true);
+	const handleDone = useCallback(() => setLoading(false), []);
+
+	return (
+		<>
+			{loading && <LoadingScreen onDone={handleDone} />}
+
+			{/* Your main screen. Placeholder for now: */}
+			<main
+				style={{
+					minHeight: "100vh",
+					background: "#0a0a0a",
+					color: "#fff",
+					display: "grid",
+					placeItems: "center",
+				}}
+			>
+				<h1>Main Screen</h1>
+			</main>
+		</>
 	);
 }
-
-export default App
