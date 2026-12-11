@@ -1,127 +1,50 @@
-.loader {
-  --accent: #6a0dad;
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: #0a0a0a;
-  overflow: hidden;
+.background {
+	position: fixed;
+	inset: 0;
+	z-index: 999;
+	background: #0a0a0a;
+	overflow: hidden;
+    will-change: opacity;
 }
 
-.scene {
-  --h: clamp(90px, 16vw, 300px); /* train height */
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 50%;     /* doors sit at screen center when stopped */
-  will-change: transform;
+.finish {
+	animation: reveal 0.5s ease-in 0.9s forwards;
 }
 
-/* ---------- Train ---------- */
-.train {
-  position: absolute;
-  top: 50%;
-  width: 70vw;
-  height: var(--h);
-  /* -70vw (offscreen) -> 15vw (centered) as progress goes 0 -> 100 */
-  left: calc(-70vw + var(--p) * 0.85vw);
-  transform: translateY(-50%);
-  transition: left 0.25s linear;
-}
-.loader.loading .train { animation: bob 0.35s ease-in-out infinite; }
-.loader:not(.loading) .train {
-  transition: left 0.9s cubic-bezier(0.2, 0.8, 0.3, 1); /* braking */
-}
-@keyframes bob { 50% { transform: translateY(calc(-50% + 2px)); } }
-
-.car {
-  position: relative;
-  height: 100%;
-  display: flex;
-  justify-content: space-evenly;
-  padding: 0 4%;
-  background: #e8e8e8;
-  border-radius: 14px;
-  box-shadow: inset 0 -6px 0 #bdbdbd;
-}
-.stripe {
-  position: absolute;
-  left: 0; right: 0;
-  top: 58%;
-  height: 7%;
-  background: var(--accent);
-}
-
-.win {
-  width: 12%;
-  height: 36%;
-  margin-top: 14%;
-  align-self: flex-start;
-  background: linear-gradient(160deg, #222, #050505);
-  border: 3px solid #bbb;
-  border-radius: 6px;
-}
-
-/* ---------- Doors ---------- */
-.door {
-  position: relative;
-  z-index: 1;
-  width: 14%;
-  height: 84%;
-  align-self: flex-end;
-  margin-bottom: 8%;
-  overflow: hidden;
-  border: 3px solid var(--accent);
-  border-radius: 4px;
-  background: radial-gradient(circle at 50% 50%, #2a0a40, #000 70%); /* interior */
-}
-.panel {
-  position: absolute;
-  top: 0; bottom: 0;
-  width: 50%;
-  background: #cfcfcf;
-  transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
-}
-.panel.left  { left: 0;  border-right: 2px solid #888; }
-.panel.right { right: 0; border-left: 2px solid #888; }
-.doors-open .panel.left  { transform: translateX(-100%); }
-.doors-open .panel.right { transform: translateX(100%); }
-
-/* ---------- Track ---------- */
-.track {
-  position: absolute;
-  left: 0; right: 0;
-  top: calc(50% + var(--h) / 2 + 6px);
-  height: 14px;
-  border-top: 3px solid #666;
-  background: repeating-linear-gradient(90deg, #333 0 6px, transparent 6px 40px);
-  background-size: 40px 100%;
-  animation: ties 0.2s linear infinite; /* ties rush past the train */
-}
-.loader:not(.loading) .track { animation-play-state: paused; }
-@keyframes ties { to { background-position: -40px 0; } }
-
-/* ---------- HUD ---------- */
 .hud {
-  position: absolute;
-  bottom: 8vh;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(320px, 70vw);
-  text-align: center;
-  color: #fff;
-  font-family: "Anton", sans-serif;
-  letter-spacing: 0.15em;
-  transition: opacity 0.3s;
+	position: absolute;
+	bottom: 8vh;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 20vw;
+	text-align: center;
+	color: #fff;
+	font-family: "Arsenal", sans-serif;
+	letter-spacing: 0.15em;
+	transition: opacity 0.3s;
 }
-.bar { margin-top: 8px; height: 4px; background: #222; }
-.fill { height: 100%; background: var(--accent); transition: width 0.2s; }
-.loader.zoom .hud { opacity: 0; }
 
-/* ---------- Zoom into the doorway ---------- */
-.loader.zoom .scene {
-  transform: scale(40);
-  transition: transform 1.4s cubic-bezier(0.7, 0, 0.9, 0.4); /* slow start, rushes in */
+.hud-row {
+	display: flex;
+	flex-direction: column;
 }
-.loader.zoom {
-  animation: reveal 0.5s ease-in 0.9s forwards; /* fade out near the end */
+
+.bar {
+	margin-top: 8px;
+	height: 4px;
+	background: #222;
 }
-@keyframes reveal { to { opacity: 0; } }
+.fill {
+	height: 100%;
+	background: var(--main);
+	transition: width 0.2s;
+}
+.loader.zoom .hud {
+	opacity: 0;
+}
+
+@keyframes reveal {
+	to {
+		opacity: 0;
+	}
+}
